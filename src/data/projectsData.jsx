@@ -1,100 +1,198 @@
 import React from 'react';
-import { Target, Layers, Cpu } from 'lucide-react';
+import { Target, Layers, Cpu, Smartphone, CheckCircle2 } from 'lucide-react';
 
 export const projectsData = [
   {
+    id: "vivera-ai",
+    title: "VIVERA AI",
+    category: "Life Management App",
+    stackCategory: "company",
+    workType: "development",
+    shortDescription: "A life management app that I work on at Tech Acentria.",
+    fullDescription: "VIVERA AI is a life management app and part of my current project work at Tech Acentria.",
+    stats: [
+      { label: "Type", value: "App" },
+      { label: "Focus", value: "Life management" },
+      { label: "Company", value: "Tech Acentria" }
+    ],
+    techStack: [],
+    image: "/projects/vivera-ai.svg",
+    icon: <Smartphone className="text-purple-400" size={20} />,
+    status: "Current work",
+    isFeatured: true
+  },
+  {
+    id: "claimo-testing",
+    title: "Claimo",
+    category: "Manual Testing",
+    stackCategory: "testing",
+    workType: "testing",
+    shortDescription: "Manual testing work for the Claimo web project.",
+    fullDescription: "My contribution to the Claimo web project is manual testing, as part of my work at Tech Acentria.",
+    stats: [
+      { label: "Platform", value: "Web" },
+      { label: "Contribution", value: "Manual testing" }
+    ],
+    techStack: ["Manual Testing", "Web Testing"],
+    image: "/projects/claimo.svg",
+    liveLink: "https://claimo.live/",
+    liveLinkLabel: "Visit website",
+    icon: <CheckCircle2 className="text-purple-400" size={20} />,
+    status: "Testing work",
+    isFeatured: true
+  },
+  {
+    id: "invitehive-testing",
+    title: "InviteHive",
+    category: "Manual Testing",
+    stackCategory: "testing",
+    workType: "testing",
+    shortDescription: "Manual testing work for the InviteHive web project.",
+    fullDescription: "My contribution to the InviteHive web project is manual testing, as part of my work at Tech Acentria.",
+    stats: [
+      { label: "Platform", value: "Web" },
+      { label: "Contribution", value: "Manual testing" }
+    ],
+    techStack: ["Manual Testing", "Web Testing"],
+    image: "/projects/invitehive.svg",
+    liveLink: "https://invitehive.projectstatus.co.in/",
+    liveLinkLabel: "Visit website",
+    icon: <CheckCircle2 className="text-purple-400" size={20} />,
+    status: "Testing work",
+    isFeatured: true
+  },
+  {
     id: "rk-care",
     title: "RK The Complete Care",
-    shortDescription: "Bridging the Gap Between Specialized Physiotherapy and Digital Clinic Management.",
-    fullDescription: "RK The Complete Care is a high-performance, full-stack healthcare ecosystem designed specifically for modern physiotherapy clinics. It serves as a dual-sided platform, providing patients with a seamless booking and recovery experience while empowering clinic administrators with robust operational tools. The platform addresses the fragmentation in traditional clinic management by unifying appointment scheduling, patient records, and recovery guides into a single, secure environment. Built with the MERN stack, it prioritizes data integrity and real-time responsiveness to ensure critical healthcare information is always accessible and protected.",
+    category: "Clinic Management",
+    stackCategory: "mern",
+    shortDescription: "A clinic website with appointment booking and a dashboard for managing patients, doctors, and content.",
+    fullDescription: "RK The Complete Care brings a physiotherapy clinic's website and appointment management into one application. Patients can explore services and book a consultation. The admin dashboard handles appointments, patient records, doctor information, and website content.",
     stats: [
-      { label: "Success Rate", value: "98%" },
-      { label: "Patients Managed", value: "1000+" },
-      { label: "Specialized Doctors", value: "5+" },
-      { label: "Clinical Experience", value: "10+ Years" }
+      { label: "Platform", value: "Web" },
+      { label: "Stack", value: "MERN" },
+      { label: "Payments", value: "Razorpay" },
+      { label: "Focus", value: "Healthcare" }
     ],
     techFeatures: [
-      "Secure JWT-based Multi-Role Authentication",
-      "Automated Appointment Scheduling System",
-      "Dynamic Admin Command Center",
-      "High-Performance RESTful API Architecture",
-      "Multipart File Management with Multer",
-      "One-Click WhatsApp & Call Integration",
-      "Interactive Google Maps Clinic Navigation",
-      "Mobile-First Fluid Interface with Tailwind CSS"
+      "JWT authentication for patient and admin accounts",
+      "Appointment scheduling and status updates",
+      "REST APIs for clinic data",
+      "File uploads with Multer",
+      "WhatsApp and phone links",
+      "Clinic location on Google Maps",
+      "Responsive layouts with Tailwind CSS"
     ],
     coreFeatures: [
-      "Booking system (clinic + video consultation)",
-      "Patient & appointment management",
-      "Services & recovery guides",
-      "Testimonials system",
-      "Contact system"
+      "Clinic and video consultation bookings",
+      "Patient and appointment management",
+      "Services and recovery guides",
+      "Testimonials",
+      "Contact form"
     ],
     adminFeatures: [
-      "Manage appointments (pending, confirmed, completed)",
-      "Patient management",
-      "Doctor management",
-      "Content management (banners, posters)",
-      "Dashboard analytics"
+      "Update appointment status",
+      "Manage patients and doctors",
+      "Update banners and website content",
+      "View dashboard summaries"
     ],
     impact: [
-      "Production-Ready Medical Infrastructure",
-      "40% Reduction in Administrative Overhead",
-      "Elimination of Manual Scheduling Conflicts",
-      "Architected for Cross-Regional Scaling"
+      "Appointments and patient information in one place",
+      "Online booking for patients",
+      "Clinic staff can update content through the dashboard"
     ],
-    techStack: ["React", "Express.js", "MongoDB", "Node.js", "Tailwind CSS", "Razorpay"],
-    challenges: "Implementing a multi-tenant architecture for doctors and patients while ensuring data security was the primary challenge. I optimized database queries with MongoDB aggregation pipelines to handle concurrent bookings efficiently.",
+    techStack: ["React", "Express.js", "MongoDB Atlas", "Node.js", "Tailwind CSS", "Razorpay"],
+    challenges: "The main challenge was keeping patient and admin access separate while managing appointment data. Role-based authentication and MongoDB queries support those flows.",
     image: "/projects/rk care.png",
     liveLink: "https://rkphysiocare.in",
-    liveLinkLabel: "Visit Official Website",
+    liveLinkLabel: "Visit website",
     icon: <Target className="text-blue-400" size={20} />,
     status: "Live",
-    isFeatured: true,
-    metrics: { users: "1000+", performance: "98%", apis: "15+" }
+    isFeatured: true
+  },
+  {
+    id: "pulsefit-mobile",
+    title: "PulseFit",
+    category: "Mobile Fitness App",
+    stackCategory: "flutter",
+    shortDescription: "A Flutter fitness app for logging workouts and following progress on mobile.",
+    fullDescription: "PulseFit is a Flutter and Dart project focused on workout tracking. It includes workout logs, progress charts, and offline data storage, with Firebase synchronization and BLoC state management.",
+    stats: [
+      { label: "Platform", value: "Mobile" },
+      { label: "Framework", value: "Flutter" },
+      { label: "Language", value: "Dart" },
+      { label: "State", value: "BLoC" }
+    ],
+    features: [
+      "Workout tracking and progress charts",
+      "BLoC and Provider state management",
+      "SQLite storage for offline use",
+      "Firebase data synchronization",
+      "Health data integration"
+    ],
+    techStack: ["Flutter", "Dart", "BLoC", "Firebase", "SQLite", "REST APIs"],
+    challenges: "Managing workout data and chart updates across the app required clear state management. Local storage supports use without a connection, with synchronization handled separately.",
+    image: "/projects/workout.png",
+    icon: <Smartphone className="text-cyan-400" size={20} />,
+    status: "Project",
+    isFeatured: true
   },
   {
     id: "grocify",
     title: "Grocify",
-    shortDescription: "A professional Grocery Web Application built with the MERN stack, featuring REST APIs and secure authentication.",
-    fullDescription: "Grocify is an end-to-end e-commerce solution for grocery shopping. It includes a user-friendly product catalog, real-time inventory management, and a streamlined checkout process. The platform is built for speed and scalability.",
+    category: "Grocery Shopping App",
+    stackCategory: "mern",
+    shortDescription: "A MERN grocery app with product browsing, a shopping cart, order tracking, and inventory management.",
+    fullDescription: "Grocify covers the grocery shopping flow from browsing products to placing an order. Users can search, filter, and manage their cart. An admin panel handles the product catalog and inventory.",
+    stats: [
+      { label: "Platform", value: "Web" },
+      { label: "Stack", value: "MERN" },
+      { label: "Auth", value: "JWT" },
+      { label: "Focus", value: "Commerce" }
+    ],
     features: [
-      "User Authentication with JWT & Bcrypt",
-      "Search & Filter functionality for products",
-      "Dynamic Shopping Cart & Order Tracking",
-      "Admin Panel for Inventory Management",
-      "Responsive UI optimized for all devices"
+      "Login with JWT and bcrypt",
+      "Product search and filters",
+      "Shopping cart and order tracking",
+      "Admin inventory management",
+      "Responsive web interface"
     ],
     techStack: ["React", "Node.js", "Express", "MongoDB", "Framer Motion"],
-    challenges: "Managing state for a complex shopping cart across different page sessions was challenging. I implemented persistent local storage and optimized state management for better performance.",
+    challenges: "Keeping the cart available between visits required persistent state. Local storage preserves cart contents across page sessions.",
     image: "/projects/grocify.png",
-    liveLink: "#",
     githubLink: "https://github.com/hani8104/grocify",
     icon: <Layers className="text-green-400" size={20} />,
     status: "Completed",
-    isFeatured: true,
-    metrics: { users: "200+", performance: "95%", apis: "8+" }
+    isFeatured: true
   },
   {
     id: "workout-tracker",
     title: "Workout Tracker",
-    shortDescription: "An interactive Workout Tracking application with complete CRUD APIs and progress visualization.",
-    fullDescription: "This Workout Tracker helps fitness enthusiasts log their daily exercises, sets, and reps. It provides visual insights into their progress over time using charts and graphs. The backend is designed for high-availability.",
-    features: [
-      "Customizable Exercise Logging (CRUD)",
-      "Progress Visualization with Charts",
-      "User Specific Activity History",
-      "Goal Setting & Achievement tracking",
-      "Mobile-First Responsive Design"
+    category: "Fitness Web App",
+    stackCategory: "mern",
+    shortDescription: "A web app for recording exercises, sets, and reps, with charts to follow workout progress.",
+    fullDescription: "Workout Tracker lets users keep a record of their exercise sessions. Each user has their own activity history, with charts to show progress over time. The application includes APIs for adding, editing, and deleting workout entries.",
+    stats: [
+      { label: "Platform", value: "Web" },
+      { label: "Stack", value: "MERN" },
+      { label: "Charts", value: "Recharts" },
+      { label: "Focus", value: "Fitness" }
     ],
-    techStack: ["MERN Stack", "Tailwind CSS", "Recharts", "Render Deployment"],
-    challenges: "Generating real-time charts from user-logged data required efficient data aggregation. I implemented server-side calculations to reduce client-side processing overhead.",
+    features: [
+      "Add, edit, and delete workout entries",
+      "Progress charts",
+      "Individual activity history",
+      "Goal tracking",
+      "Responsive layouts"
+    ],
+    techStack: ["MERN Stack", "Tailwind CSS", "Recharts", "Render"],
+    challenges: "Turning individual workout entries into useful progress charts required data aggregation. Server-side calculations prepare the data for the interface.",
     image: "/projects/workout.png",
     liveLink: "https://workout-tracker-fawn.vercel.app/",
+    liveLinkLabel: "Open app",
     githubLink: "https://github.com/hani8104/workout-tracker",
     icon: <Cpu className="text-orange-400" size={20} />,
     status: "Live",
-    isFeatured: false,
-    metrics: { users: "150+", performance: "92%", apis: "6+" }
+    isFeatured: false
   }
 ];

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#e7edf1"/>
+  <circle cx="790" cy="265" r="170" fill="none" stroke="#d2e0e5" stroke-width="60"/>
+  <path d="m724 270 48 48 90-105" fill="none" stroke="#89a5ad" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="225" fill="#334a55" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Claimo</text>
+  <text x="72" y="285" fill="#65808d" font-family="Arial,sans-serif" font-size="28">Manual Testing · Web</text>
+  <path d="M72 330h90" stroke="#89a5ad" stroke-width="3"/>
+  <text x="72" y="382" fill="#65808d" font-family="Arial,sans-serif" font-size="20">claimo.live</text>
+</svg>

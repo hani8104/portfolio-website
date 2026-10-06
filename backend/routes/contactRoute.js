@@ -11,7 +11,7 @@ router.post('/', async (req, res) => {
     await newContact.save();
 
     res.status(200).json({ msg: "Message saved successfully" });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: "Something went wrong" });
   }
 });

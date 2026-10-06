@@ -1,77 +1,73 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
+import { ArrowUpRight, Briefcase } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const experiences = [
   {
-    role: "Full Stack MERN Developer",
-    company: "Self-Employed / Personal Projects",
-    date: "2025 - Present",
-    description: "Architected and developed full-stack web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js).Implemented secure authentication (JWT), RESTful APIs, and scalable MongoDB schemas.Built responsive user interfaces and integrated payment systems like Razorpay for real-world applications."
+    role: "Development & Manual Testing",
+    company: "Tech Acentria",
+    date: "July – Present",
+    badge: "Current",
+    description: "Working on VIVERA AI, a life management app, alongside manual testing for Claimo and InviteHive."
   },
   {
-    role: "Frontend Developer",
-    company: "",
-    date: "",
-    description: "Frontend Developer with hands-on experience in building responsive and interactive user interfaces using HTML, CSS, JavaScript, and React.js. Skilled in creating modern UI designs, integrating APIs, and enhancing user experience. Passionate about writing clean code and developing scalable web applications."
+    role: "Full Stack MERN Developer",
+    company: "Freelance & Production Projects",
+    date: "2024 - Present",
+    badge: "Active",
+    description: "Built MERN applications with login flows, REST APIs, MongoDB databases, and admin dashboards. Worked on appointment booking, order management, and Razorpay payment integration."
+  },
+  {
+    role: "Frontend Engineer",
+    company: "Modern Web & UI Systems",
+    date: "2023 - 2024",
+    badge: "Completed",
+    description: "Built responsive interfaces with React, Tailwind CSS, and JavaScript. Worked on reusable components, forms, navigation, state management, and animations with Framer Motion."
   }
 ];
 
-const Experience = () => {
-  return (
-    <section id="experience" className="py-20 relative">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">My <span className="text-pcyan">Experience</span></h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-pblue to-pcyan mx-auto rounded-full"></div>
-        </motion.div>
-
-        <div className="max-w-3xl mx-auto relative px-4">
-          {/* Vertical Line */}
-          <div className="absolute left-0 md:left-1/2 md:-ml-px top-0 h-full w-0.5 bg-gradient-to-b from-pblue via-pcyan to-transparent"></div>
-
-          {experiences.map((exp, index) => (
-            <div key={index} className={`relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 last:mb-0`}>
-
-              {/* Timeline Dot */}
-              <div className="absolute left-[-24px] md:left-1/2 md:-ml-[20px] w-10 h-10 rounded-full bg-dark border-4 border-pblue z-10 flex items-center justify-center group-hover:border-pcyan transition-colors shadow-[0_0_15px_rgba(79,70,229,0.5)] group-hover:shadow-[0_0_20px_rgba(6,182,212,0.6)]">
-                <Briefcase size={16} className="text-pcyan" />
-              </div>
-
-              {/* Content Box */}
-              <motion.div
-                initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className={`w-full md:w-5/12 pl-8 md:pl-0 ${index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}
-              >
-                <div className="glass p-6 rounded-2xl border border-white/5 group-hover:border-primary/30 transition-all hover:-translate-y-1 relative">
-                  {/* Decorative glowing sphere inside box */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-pblue/10 rounded-full blur-[30px] -z-10"></div>
-
-                  <h3 className="text-xl font-bold text-white mb-1">{exp.role}</h3>
-                  <h4 className="text-pcyan font-medium mb-3">{exp.company}</h4>
-                  <div className="inline-block px-3 py-1 rounded bg-dlighter text-xs text-gray-300 mb-4 border border-white/10 font-mono">
-                    {exp.date}
-                  </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {exp.description}
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-          ))}
-        </div>
+const Experience = () => (
+  <section id="experience" className="experience-section relative">
+    <div className="container mx-auto">
+      <div className="experience-heading">
+        <span className="section-kicker"><Briefcase size={13} aria-hidden="true" /> MY EXPERIENCE</span>
+        <h2>Work <span className="bg-clip-text text-transparent">experience</span></h2>
       </div>
-    </section>
-  );
-};
+      <div className="experience-list">
+        {experiences.map((exp, index) => (
+          <Motion.article
+            key={exp.company}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: index * 0.06 }}
+            className={'experience-entry' + (index === 0 ? ' experience-current' : '')}
+          >
+            <div className="experience-meta">
+              <span className="experience-date">{exp.date}</span>
+              <h3>{exp.company}</h3>
+              <span className="experience-status">{index === 0 && <i aria-hidden="true" />}{exp.badge}</span>
+            </div>
+            <div className="experience-detail">
+              <h4>{exp.role}</h4>
+              <p>{exp.description}</p>
+              {index === 0 && <div className="experience-work">
+                {[
+                  { title: 'VIVERA AI', id: 'vivera-ai' },
+                  { title: 'Claimo', id: 'claimo-testing' },
+                  { title: 'InviteHive', id: 'invitehive-testing' }
+                ].map(project => (
+                  <Link key={project.id} to={'/project/' + project.id}>
+                    {project.title}<ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>}
+            </div>
+          </Motion.article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Experience;

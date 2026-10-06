@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Maximize2 } from 'lucide-react';
 
 const ResumeModal = ({ isOpen, onClose }) => {
-  const [isMaximized, setIsMaximized] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -13,12 +12,8 @@ const ResumeModal = ({ isOpen, onClose }) => {
 
     window.addEventListener('keydown', handleEsc);
 
-    // scroll lock
-    document.body.style.overflow = isOpen ? 'hidden' : 'auto';
-
     return () => {
       window.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'auto';
     };
   }, [onClose, isOpen]);
 
@@ -29,7 +24,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
           {/* Backdrop with blur */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -38,7 +33,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
           />
 
           {/* Modal Content */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, scale: 0.9, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 30 }}
@@ -89,8 +84,8 @@ const ResumeModal = ({ isOpen, onClose }) => {
                 >
                   <div className="flex flex-col items-center justify-center h-full text-center p-8">
                     <p className="text-gray-400 mb-4 font-light">Your browser does not support PDF viewing.</p>
-                    <a 
-                      href="/Hani_Pathak_Resume.pdf" 
+                    <a
+                      href="/Hani_Pathak_Resume.pdf"
                       className="px-6 py-2 bg-pcyan/20 text-pcyan rounded-xl border border-pcyan/30 hover:bg-pcyan/30 transition-all font-medium"
                     >
                       Download to view
@@ -106,8 +101,8 @@ const ResumeModal = ({ isOpen, onClose }) => {
                    <p className="text-gray-400 max-w-md mx-auto mb-6">
                      We encountered an issue loading the PDF preview. Please try again later or download the file directly.
                    </p>
-                   <a 
-                      href="/Hani_Pathak_Resume.pdf" 
+                   <a
+                      href="/Hani_Pathak_Resume.pdf"
                       download
                       className="px-8 py-3 bg-gradient-to-r from-pblue to-pcyan text-white rounded-xl shadow-lg hover:shadow-cyan-500/20 transition-all font-bold"
                     >
@@ -129,7 +124,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
                 MERN Stack Specialist
               </p>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       )}
     </AnimatePresence>
